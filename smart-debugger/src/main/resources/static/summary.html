@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Summary</title>
+
+  <style>
+    body { font-family: Arial; background: #0f172a; color: white; }
+    h1 { text-align: center; }
+
+    .card {
+        background: #1e293b;
+        margin: 20px;
+        padding: 20px;
+        border-radius: 10px;
+    }
+
+    .highlight {
+        color: #22c55e;
+        font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1> User Summary</h1>
+
+<button onclick="window.location.href='index.html'">⬅ Back</button>
+
+<div class="card">
+  <h3>Most Frequent Error</h3>
+  <p id="mostError" class="highlight"></p>
+</div>
+
+<div class="card">
+  <h3>Final Suggestion</h3>
+  <p id="finalSuggestion"></p>
+</div>
+
+<div class="card">
+  <h3>Error Breakdown</h3>
+  <ul id="errorStats"></ul>
+</div>
+
+<script>
+
+  const username = localStorage.getItem("username");
+
+  if (!username) {
+      alert("Enter username first!");
+      window.location.href = "index.html";
+  }
+
+  fetch("http://localhost:8080/api/history/summary/" + username)
+  .then(res => res.json())
+  .then(data => {
+
+      document.getElementById("mostError").innerText =
+          data.mostFrequentError || "NONE";
+
+      document.getElementById("finalSuggestion").innerText =
+          data.finalSuggestion || "No suggestion";
+
+      let list = document.getElementById("errorStats");
+      list.innerHTML = "";
+
+      for (let key in data.errorStats) {
+          let li = document.createElement("li");
+          li.innerText = key + " : " + data.errorStats[key];
+          list.appendChild(li);
+      }
+
+  });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>History</title>
+
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: #e2e8f0;
+        min-height: 100vh;
+    }
+
+    /* HEADER */
+    .header {
+        position: sticky;
+        top: 0;
+        background: rgba(15, 23, 42, 0.7);
+        backdrop-filter: blur(10px);
+        padding: 15px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .title {
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    .back-btn {
+        padding: 8px 15px;
+        border-radius: 8px;
+        border: none;
+        background: #334155;
+        color: #e2e8f0;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .back-btn:hover {
+        background: #475569;
+    }
+
+    /* MAIN */
+    .container {
+        max-width: 1100px;
+        margin: 30px auto;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    /* CARD */
+    .card {
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(12px);
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        transition: 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+    /* TEXT STYLES */
+    .label {
+        font-weight: bold;
+        color: #94a3b8;
+        margin-top: 10px;
+    }
+
+    pre {
+        background: #020617;
+        padding: 12px;
+        border-radius: 8px;
+        overflow-x: auto;
+        color: #22c55e;
+        margin-top: 5px;
+    }
+
+    .divider {
+        margin-top: 15px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .empty {
+        text-align: center;
+        margin-top: 30px;
+        color: #94a3b8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="header">
+  <div class="title"> Execution History</div>
+  <button class="back-btn" onclick="window.location.href='index.html'">⬅ Back</button>
+</div>
+
+<div class="container">
+
+  <div id="history"></div>
+
+</div>
+
+<script>
+
+  const username = localStorage.getItem("username");
+
+  if (!username) {
+      alert("Enter username first!");
+      window.location.href = "index.html";
+  }
+
+  fetch("http://localhost:8080/api/history/my/" + username)
+  .then(res => res.json())
+  .then(data => {
+
+      console.log("🔥 API DATA:", data);
+
+      let container = document.getElementById("history");
+      container.innerHTML = "";
+
+      if (!data || data.length === 0) {
+          container.innerHTML = "<p class='empty'>No history found</p>";
+          return;
+      }
+
+      data.forEach(item => {
+
+          let div = document.createElement("div");
+          div.className = "card";
+
+          div.innerHTML = `
+              <div class="label">Code:</div>
+              <pre>${item.code || ""}</pre>
+
+              <div class="label">Output:</div>
+              <pre>${item.output || "No Output"}</pre>
+
+              <div class="label">Error Type:</div>
+              <p>${item.errorType || "NONE"}</p>
+
+              <div class="label">Explanation:</div>
+              <p>${item.explanation || ""}</p>
+
+              <div class="label">Suggestion:</div>
+              <p>${item.suggestion || ""}</p>
+
+              <div class="divider"></div>
+          `;
+
+          container.appendChild(div);
+      });
+
+  })
+  .catch(err => {
+      console.error("❌ Error:", err);
+  });
+
+</script>
+
+</body>
+</html>

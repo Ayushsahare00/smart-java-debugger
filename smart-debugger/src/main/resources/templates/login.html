@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Smart Debugger</title>
+
+  <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: #e2e8f0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* LOGIN CARD */
+    .box {
+        width: 340px;
+        padding: 30px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        text-align: center;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 8px;
+        border: none;
+        outline: none;
+        background: #1e293b;
+        color: white;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    input::placeholder {
+        color: #94a3b8;
+    }
+
+    input:focus {
+        box-shadow: 0 0 5px rgba(124,58,237,0.6);
+    }
+
+    button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 12px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 600;
+        cursor: pointer;
+        background: linear-gradient(135deg, #7c3aed, #6d28d9);
+        color: white;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(124,58,237,0.4);
+    }
+
+    #msg {
+        margin-top: 10px;
+        color: #f87171;
+    }
+
+    .link {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #94a3b8;
+    }
+
+    .link a {
+        color: #7c3aed;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .link a:hover {
+        text-decoration: underline;
+    }
+
+    /* LOGO / TITLE */
+    .title {
+        font-size: 22px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .subtitle {
+        font-size: 13px;
+        color: #94a3b8;
+        margin-bottom: 20px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <div class="title"> Smart Debugger</div>
+  <div class="subtitle">Login to continue</div>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="login()">Login</button>
+
+  <p id="msg"></p>
+
+  <div class="link">
+    Don't have account? <a href="/register">Register</a>
+  </div>
+
+</div>
+
+<script>
+  function login() {
+
+      const username = document.getElementById("username").value;
+
+      if (!username) {
+          alert("Enter username!");
+          return;
+      }
+
+      // store username
+      localStorage.setItem("username", username);
+
+      // redirect to index page
+      window.location.href = "/index.html";
+  }
+</script>
+
+</body>
+</html>
